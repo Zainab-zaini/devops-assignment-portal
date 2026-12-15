@@ -1,6 +1,6 @@
 pipeline {
     agent {
-        label 'fa23-bai-036-linux'
+        label 'fa23-bai-036-linux-agent'
     }
 
     options {
