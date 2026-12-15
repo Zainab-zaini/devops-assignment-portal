@@ -48,7 +48,7 @@ class SubmissionCreate(BaseModel):
             parsed = urlsplit(value)
 
             if (
-                parsed.scheme in ("http", "https")
+                parsed.scheme not in ("http", "https")
                 or not parsed.hostname
                 or "." not in parsed.hostname
                 or any(char.isspace() for char in value)
