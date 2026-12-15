@@ -4,8 +4,8 @@ import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-HOST = "127.0.0.1"
-PORT = 8765
+HOST = "0.0.0.0"
+PORT = 5001
 TOKEN = os.environ.get("REPORT_RECEIVER_TOKEN")
 
 REPORT_PATH = Path(__file__).resolve().parent.parent / "test-report.json"

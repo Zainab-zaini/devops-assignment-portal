@@ -1,0 +1,46 @@
+name: ${REG}-jenkins
+
+services:
+  controller:
+    image: jenkins/jenkins:lts-jdk21
+    container_name: ${REG}-jenkins-controller
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins-home:/var/jenkins_home
+    cpus: 1.0
+    mem_limit: 2g
+    networks:
+      - jenkins-network
+
+  agent:
+    build:
+      context: ./jenkins-agent
+    image: ${REG}-jenkins-agent:local
+    container_name: ${REG}-jenkins-agent
+    restart: unless-stopped
+    depends_on:
+      - controller
+    environment:
+      JENKINS_URL: http://${REG}-jenkins-controller:8080
+      JENKINS_AGENT_NAME: ${REG}-linux
+      JENKINS_SECRET: ${AGENT_SECRET}
+      JENKINS_AGENT_WORKDIR: /home/jenkins/agent
+    volumes:
+      - agent-workspace:/home/jenkins/agent
+    cpus: 1.0
+    mem_limit: 2g
+    networks:
+      - jenkins-network
+
+volumes:
+  jenkins-home:
+    name: ${REG}-jenkins-home
+  agent-workspace:
+    name: ${REG}-agent-workspace
+
+networks:
+  jenkins-network:
+    name: ${REG}-jenkins-network
